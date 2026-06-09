@@ -9,11 +9,9 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import lombok.Data;
-import lombok.NoArgsConstructor;
 
 @Entity
 @Data
-@NoArgsConstructor
 public class Poll {
 
     @Id
@@ -22,8 +20,16 @@ public class Poll {
     private String question;
     
     @ElementCollection
-    private List<String> options = new ArrayList<>();
+    private List<OptionVote> options = new ArrayList<>();
 
-    @ElementCollection
-    private List<Long> votes = new ArrayList<>();
+    public Poll(String question, List<OptionVote> options) {
+        this.question = question;
+        this.options = options;
+    }
+
+    public Poll() {
+    }
+
+    // @ElementCollection
+    // private List<Long> votes = new ArrayList<>();
 }
