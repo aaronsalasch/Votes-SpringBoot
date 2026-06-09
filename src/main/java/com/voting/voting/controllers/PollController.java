@@ -27,7 +27,7 @@ public class PollController {
 
     @PostMapping
     public Poll create(@RequestBody Poll poll){
-        return pollService.save(poll);
+        return pollService.save(new Poll(poll.getQuestion(), poll.getOptions()));
     }
 
     @GetMapping
