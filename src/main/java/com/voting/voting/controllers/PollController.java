@@ -19,7 +19,7 @@ import com.voting.voting.services.services.PollService;
 
 @RestController
 @RequestMapping("api/polls")
-@CrossOrigin(origins = "http://localhost:4200")
+@CrossOrigin(origins = {"http://127.0.0.1:4200", "http://127.0.0.1:5500"})
 public class PollController {
 
     @Autowired
